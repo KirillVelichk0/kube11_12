@@ -1,0 +1,45 @@
+replicaCount: 3
+
+frontend:
+  image:
+    repository: nginx
+    tag: latest
+  service:
+    port: 80
+  livenessProbe:
+    httpGet:
+      path: / 
+      port: 80
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  readinessProbe:
+    httpGet:
+      path: /
+      port: 80
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+backend:
+  image:
+    repository: digitalocean/flask-helloworld
+    tag: latest
+  service:
+    port: 5000
+  livenessProbe:
+    httpGet:
+      path: /
+      port: 5000
+    initialDelaySeconds: 10
+    periodSeconds: 10
+  readinessProbe:
+    httpGet:
+      path: /
+      port: 5000
+    initialDelaySeconds: 5
+    periodSeconds: 5
+
+ingress:
+  enabled: true
+  className: nginx
+  host: ""  # оставляем пустым, чтобы работать через IP
+
